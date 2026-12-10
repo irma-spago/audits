@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendev /sv Blog &amp; Article Audit</title>
+<meta name="claude:search" content="A technical and structural SEO audit report of a Swedish company blog index and its article template. It lists each checklist rule with a pass, partial or fail result and the finding, then other findings, UX and UI issues, and a prioritised list of fixes. Styled as a clean agency audit report with a dark top bar and ruled tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm agency audit report, factual and short
+   IDEA: FlyRank audit document, matching the 111SKIN report
+   PICTURE: rule tables with result pills carry the findings
+   COLOUR and TYPE: mint-grey ground, deep teal ink and bar; Geist + Geist Mono
+   LAYOUT: sticky bar with section links, 1152px column, ruled cards */
+:root{color-scheme:light;--bg:#f6f9f8;--ink:#051f21;--mute:#4f6466;--line:#e3e9e8;--card:#fff;--head:#eef2f1;--bar:#0b2426;--acc:#1f9d6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+code{font:12.5px/1.4 "Geist Mono",ui-monospace,monospace;background:#eef2f1;border:1px solid #e1e8e6;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff}
+.bar .in{max-width:1152px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:24px}
+.logo{font-weight:600;font-size:17px;letter-spacing:-.4px;flex:none}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:13px;color:#d6e2e1;padding:6px 10px;border-radius:999px}
+.nav a:hover,.nav a.on{background:#17403c;color:#7fe0b4}
+@media(max-width:720px){.logo{display:none}.nav{margin-left:0}}
+main{max-width:1152px;margin:0 auto;padding:56px 16px 64px}
+.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin:0 0 6px}
+h1{font-size:clamp(28px,4vw,34px);font-weight:500;letter-spacing:-.85px;line-height:1.15;margin:0 0 12px}
+.lead{max-width:760px;color:#2e4547;margin:0}
+section{padding-top:56px;margin-top:56px;border-top:1px solid var(--line)}
+section.first{border-top:0;margin-top:24px;padding-top:24px}
+h2{font-size:24px;font-weight:500;letter-spacing:-.5px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{font-size:17px;font-weight:500;margin:36px 0 4px}
+.tag{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:#e8eeed;border:1px solid #dbe3e1;border-radius:999px;padding:2px 9px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:760px}
+.prose{max-width:800px;color:#2e4547}
+.callout{max-width:880px;margin-top:18px;background:#eef7f2;border:1px solid #d7e9df;border-left:3px solid var(--acc);border-radius:8px;padding:12px 16px}
+</style>
+
+<header class="bar"><div class="in">
+  <span class="logo">FlyRank</span>
+  <nav class="nav" id="nav">
+    <a href="#summary">Summary</a><a href="#index">Blog index</a><a href="#index-findings">Index findings</a><a href="#articles">Articles</a><a href="#article-findings">Article findings</a><a href="#ux">UX/UI</a><a href="#fixes">Priority fixes</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Zendev · SEO audit</p>
+<h1>Zendev /sv Blog &amp; Article Audit</h1>
+<p class="lead">We did a technical and structural SEO audit of the Swedish blog index at <a href="https://www.zendev.se/sv/blog">/sv/blog</a> and its article template. We checked the raw HTML of the index, its paginated URLs and all 68 Swedish posts listed in <code>post-sitemap.xml</code>. Meta titles, meta descriptions and copy of individual posts were out of scope. We also flagged UX and UI issues we found along the way. Our proposed <a href="https://zendev-blog-listing.netlify.app/">blog listing</a> and <a href="https://zendev-blog-post.netlify.app/">blog post</a> templates fix all of them at the template level.</p>
+
+<section class="first" id="summary">
+  <h2>Summary <span class="tag">29 rules</span></h2>
+  <p class="prose">The articles themselves are well built. Each has one H1, a clean H2/H3 outline, a working table of contents, long-form body copy and a self-referencing canonical. The problems are in how the Swedish blog connects to the rest of the site. <code>/sv/blog</code> points its canonical, hreflang and <code>og:url</code> at the English <code>/blog</code>. Its H1 is empty, it has no intro, and it paginates with JavaScript buttons. Nothing on the site links to <code>/sv/blog</code>: not the footer and not the article breadcrumbs.</p>
+  <div class="callout"><b>Biggest issues:</b> <code>/sv/blog</code> canonicalises to the English <code>/blog</code>, which tells Google to drop the Swedish index. Only 5 of 68 posts are linked from it, because pagination has no crawlable links. None of the 68 articles links back to <code>/sv/blog</code>.</div>
+</section>
+
+<style>
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--head);text-align:left;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:12px 12px}
+td{padding:13px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.n{color:var(--mute);width:36px}
+td.r{font-weight:500;width:190px}
+td.p{width:90px;white-space:nowrap}
+td.c{width:86px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td ul{margin:0;padding-left:16px}td li+li{margin-top:3px}
+.pill{display:inline-block;font-size:11px;font-weight:500;line-height:1;border-radius:999px;padding:5px 8px;border:1px solid}
+.pass{color:#16794f;background:#e8f6ee;border-color:#cfeadb}
+.fail{color:#b3322b;background:#fdeceb;border-color:#f6d3d0}
+.part{color:#a5600b;background:#fdf2e3;border-color:#f3dfbf}
+.skip{color:#5d6f71;background:#eef2f1;border-color:#dfe6e4}
+.low{color:#5d6f71;background:#eef2f1;border-color:#dfe6e4}
+</style>
+
+<section id="index">
+  <h2>Blog index by rule <span class="tag">Blog index</span></h2>
+  <p class="sub">Each rule from the Blog Index checklist, with the result and what we found on <code>/sv/blog</code>.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>#</th><th>Rule</th><th>Result</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="r">Meta title</td><td class="p"><span class="pill fail">Fail</span></td><td>"Blog | zendev" is 13 characters and in English. It doesn't name the topic. <code>/sv/blog/page/2</code> says "Sida 2 av 3", although the page shows 14 page buttons.</td></tr>
+      <tr><td class="n">2</td><td class="r">Meta description</td><td class="p"><span class="pill part">Partial</span></td><td>144 characters, so the length is fine, but it's in English ("Stay informed with our company blog…") on a Swedish page.</td></tr>
+      <tr><td class="n">3</td><td class="r">Canonical tag</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li><b>The canonical points to <code>https://www.zendev.se/blog</code></b>, the English blog, not to <code>/sv/blog</code>.</li><li><code>/sv/blog/page/2</code> also canonicalises to the English <code>/blog/page/2</code>.</li><li>Google is told the Swedish index is a copy of the English one, so it's unlikely to index it.</li></ul></td></tr>
+      <tr><td class="n">4</td><td class="r">URL</td><td class="p"><span class="pill pass">Pass</span></td><td><code>/sv/blog</code> has no IDs or parameters and is two levels deep.</td></tr>
+      <tr><td class="n">5</td><td class="r">Blog schema</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li>There's a <code>CollectionPage</code>, but its <code>@id</code> and <code>url</code> are <code>/blog</code>, not <code>/sv/blog</code>.</li><li>It has no <code>blogPost</code> or <code>itemListElement</code>, so no posts are listed.</li></ul></td></tr>
+      <tr><td class="n">6</td><td class="r">Breadcrumbs</td><td class="p"><span class="pill fail">Fail</span></td><td>No visible breadcrumb trail. <code>BreadcrumbList</code> schema exists (Home › Blog), but the "Blog" item has no URL.</td></tr>
+      <tr><td class="n">7</td><td class="r">Blog title (H1)</td><td class="p"><span class="pill fail">Fail</span></td><td>There's exactly one H1, but it's empty: <code>&lt;h1 class="h1-pages w-400"&gt;&lt;/h1&gt;</code>. On screen it's a blank block above the posts.</td></tr>
+      <tr><td class="n">8</td><td class="r">Blog description</td><td class="p"><span class="pill fail">Fail</span></td><td>No intro copy. The page has 0 words of intro against the 50 required.</td></tr>
+      <tr><td class="n">9</td><td class="r">Heading hierarchy</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li>18 headings from the mega-menu (3 H2s, 15 H4s) come before the H1, such as "Tillförlitlig kod, verkliga resultat" and "Resurskonsultning".</li><li>The menu goes from H2 straight to H4, which skips H3.</li><li>The featured post title is an H2, and the card titles are H4s, which skips H3 again.</li></ul></td></tr>
+      <tr><td class="n">10</td><td class="r">Search bar</td><td class="p"><span class="pill part">Partial</span></td><td>There's an <code>&lt;input type="search"&gt;</code> (<code>#blogSearch</code>), but it isn't in a form and has no action or results URL, so it only works in JavaScript. The placeholder "Search…" is in English.</td></tr>
+      <tr><td class="n">11</td><td class="r">Featured post</td><td class="p"><span class="pill pass">Pass</span></td><td>A separate lead post ("Systemutveckling för stora företag") sits above the grid and isn't repeated in it. Its card has no excerpt, though.</td></tr>
+      <tr><td class="n">12</td><td class="r">Article cards</td><td class="p"><span class="pill part">Partial</span></td><td><ul><li>The 4 grid cards are <code>&lt;a href&gt;</code> links in the raw HTML, with an image, excerpt and date.</li><li><b>Only 5 of 68 posts are in the HTML.</b> The rest only appear after clicking a page button.</li><li>No card names an author, and the reading time is in English ("17 minutes").</li></ul></td></tr>
+      <tr><td class="n">13</td><td class="r">Optimized images</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li><b>All 5 post images have <code>alt=""</code>.</b></li><li>None of them has <code>loading="lazy"</code>, so the cards below the fold load eagerly too.</li><li>All post images have a width and height. The header logo has no alt text.</li></ul></td></tr>
+      <tr><td class="n">14</td><td class="r">Pagination</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li>The page numbers are <code>&lt;button data-page="2"&gt;</code> elements with no <code>href</code>, so crawlers can't follow them.</li><li><code>/sv/blog/page/2</code> returns 200 but shows the same 5 posts as page 1, and its canonical points to the English page 2.</li><li><code>/sv/blog/page/3</code> returns 200, but <code>/sv/blog/page/14</code> returns 404, although the page shows 14 page buttons.</li></ul></td></tr>
+      <tr><td class="n">15</td><td class="r">Indexability &amp; social</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li>No <code>noindex</code>, but <code>/sv/blog</code> isn't in any sitemap. Only <code>/blog</code> is listed.</li><li>hreflang lists only <code>en</code> and <code>x-default</code>, both to <code>/blog</code>. There's no <code>sv</code> entry, and <code>/blog</code> doesn't list <code>/sv/blog</code> either.</li><li><code>og:url</code> is <code>/blog</code>, <code>og:type</code> is <code>article</code> instead of <code>website</code>, and <code>og:description</code> is missing. <code>og:image</code> (1200×675) loads.</li></ul></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="index-findings">
+  <h2>Other blog index findings <span class="tag">5 issues</span></h2>
+  <p class="sub">Problems we found during manual review that the rules don't cover directly, or that add to a rule above.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th style="width:230px">Issue</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td class="r">No blog link in the /sv footer</td><td>The /sv footer links to Kontakt, Om, services and industries, but not to the blog. Sitewide links like this are the main way search and AI engines find <code>/sv/blog</code>.</td></tr>
+      <tr><td class="r">Mixed languages on the cards</td><td>Swedish titles and excerpts sit next to English UI text: "18 minutes", "SOFTWARE DEVELOPMENT", "All" and "Search…". Along with the English title and description, this gives search engines mixed language signals.</td></tr>
+      <tr><td class="r">One filter tab, no categories</td><td>The only filter is an "All" <code>&lt;button data-cat="0"&gt;</code>. There are no category tabs and no crawlable links to category pages.</td></tr>
+      <tr><td class="r">robots.txt has no sitemap</td><td><code>robots.txt</code> has no <code>Sitemap:</code> line. Most of its rules (<code>/core/</code>, <code>/node/</code>, <code>/taxonomy/</code>) are Drupal paths that don't exist on this WordPress site. <code>sitemap_index.xml</code> itself loads.</td></tr>
+      <tr><td class="r">English blog H1 reads "README.md"</td><td>On the English <code>/blog</code> (out of scope, but worth fixing), the H1 contains the text "README.md".</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="articles">
+  <h2>Article pages by rule <span class="tag">68 posts</span></h2>
+  <p class="sub">All 68 Swedish posts in the sitemap, checked against the Article Page rules. Rules 1 and 2 (meta title and description) were out of scope. They all share one template, so results are the same across posts. "Passing" is the number of posts that meet the rule. Article <a href="https://www.zendev.se/sv/blog/rekrytera-utvecklare-med-ratt-kompetens">Rekrytera utvecklare med rätt kompetens</a> is used for examples.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>#</th><th>Rule</th><th>Passing</th><th>Result</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td class="n">3</td><td class="r">Canonical tag</td><td class="c">68 / 68</td><td class="p"><span class="pill pass">Pass</span></td><td>Every post has one absolute canonical tag that points to itself.</td></tr>
+      <tr><td class="n">4</td><td class="r">URL</td><td class="c">68 / 68</td><td class="p"><span class="pill pass">Pass</span></td><td>All slugs are lowercase and hyphenated, with no IDs or dates, under <code>/sv/blog/</code>.</td></tr>
+      <tr><td class="n">5</td><td class="r">Article schema</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li><code>Article</code> has <code>headline</code> (matching the H1), <code>image</code>, <code>datePublished</code>, <code>dateModified</code> and <code>publisher</code>.</li><li><b>The <code>author</code> has no <code>url</code>.</b> The Person node only has a name and a LinkedIn <code>sameAs</code>.</li><li>Every post has a second, separate <code>Article</code> block with only <code>headline</code> and <code>articleBody</code>, which conflicts with the main one.</li></ul></td></tr>
+      <tr><td class="n">6</td><td class="r">Breadcrumbs</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li><b>The visible "BLOG" breadcrumb links to <code>/blog</code></b>, the English blog, not <code>/sv/blog</code>.</li><li>The visible trail ("BLOG / SOFTWARE DEVELOPMENT") has no Home step and is in English.</li><li>The schema trail is different: Home › Blog (<code>/sv/blog</code>) › Software Development, and the category item links to the English <code>/blog/category/software-development</code>.</li></ul></td></tr>
+      <tr><td class="n">7</td><td class="r">Title and excerpt</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td>Every post has exactly one H1, and it matches the schema <code>headline</code>. But no post has a summary or dek under it. The H1 goes straight to the featured image.</td></tr>
+      <tr><td class="n">8</td><td class="r">Published and updated dates</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td><b>No post shows a date on the page.</b> Both dates exist only in the schema and in <code>article:published_time</code> / <code>article:modified_time</code>.</td></tr>
+      <tr><td class="n">9</td><td class="r">Featured image</td><td class="c">0 / 68</td><td class="p"><span class="pill part">Partial</span></td><td><ul><li>Every featured image has alt text, loads eagerly and matches <code>og:image</code>.</li><li><b>None has a <code>width</code> or <code>height</code>.</b></li></ul></td></tr>
+      <tr><td class="n">10</td><td class="r">Heading hierarchy</td><td class="c">0 / 68</td><td class="p"><span class="pill part">Partial</span></td><td><ul><li>The article body is clean on every post: H2s and H3s, no skipped levels and no empty headings.</li><li>The same 18 mega-menu headings (H2 and H4) come before the H1 on every post.</li><li>Related post titles are H4s, and the sidebar labels "Taggar" and "Om författaren" are styled like headings but have nothing under them.</li></ul></td></tr>
+      <tr><td class="n">11</td><td class="r">Table of contents</td><td class="c">68 / 68</td><td class="p"><span class="pill pass">Pass</span></td><td>Every post has a sidebar table of contents (7 to 11 anchors). Every anchor matches an <code>id</code> on its H2.</td></tr>
+      <tr><td class="n">12</td><td class="r">Promotion block (CTA)</td><td class="c">68 / 68</td><td class="p"><span class="pill pass">Pass</span></td><td>"Kontakta oss" in the header and the "Boka ett möte med Senad" banner are on every post. In the Resurser menu, though, "Boka ett samtal" links to the English <code>/kontakt</code>.</td></tr>
+      <tr><td class="n">13</td><td class="r">Author byline</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td><ul><li><b>No byline under the title.</b> The author only appears in the "Om författaren" box at the end of the article.</li><li>The name is plain text, with no link to an author page. Only LinkedIn is linked.</li><li>Schema <code>author.url</code> is missing, so there's nothing for the byline to match.</li></ul></td></tr>
+      <tr><td class="n">14</td><td class="r">Related posts</td><td class="c">0 / 68</td><td class="p"><span class="pill fail">Fail</span></td><td>Every post links to exactly 2 related articles, against the minimum of 3. The section has no heading. The links are in the raw HTML and none points to the current post.</td></tr>
+      <tr><td class="n">15</td><td class="r">Body content</td><td class="c">68 / 68</td><td class="p"><span class="pill pass">Pass</span></td><td>All content is in the raw HTML, every post is long-form (well over 600 words), and every post has at least 2 internal links in the body. We didn't review the copy.</td></tr>
+      <tr><td class="n">16</td><td class="r">Indexability &amp; social</td><td class="c">0 / 68</td><td class="p"><span class="pill part">Partial</span></td><td>No post is <code>noindex</code>, all 68 are in <code>post-sitemap.xml</code>, and all have <code>og:type=article</code>, <code>og:title</code>, <code>og:image</code> and <code>twitter:card</code>. <b><code>og:description</code> is missing on every post.</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="article-findings">
+  <h2>Other article findings <span class="tag">4 issues</span></h2>
+  <p class="sub">Linking and markup problems the rules cover only indirectly.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th style="width:230px">Issue</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td class="r">No link to /sv/blog anywhere</td><td>With the breadcrumb pointing to <code>/blog</code>, <b>none of the 68 posts links to <code>/sv/blog</code></b>. The footer doesn't link to it either. Each Swedish post is cut off from its hub page.</td></tr>
+      <tr><td class="r">Breadcrumb leaves the Swedish site</td><td>Readers who click "BLOG" land on the English blog. Crawlers following it pass link value to <code>/blog</code> instead of <code>/sv/blog</code>.</td></tr>
+      <tr><td class="r">Duplicate Article markup</td><td>Besides the main Yoast graph, every post has a second <code>Article</code> block with only <code>headline</code> and the full <code>articleBody</code>. This doubles the page weight of the body text and gives Google two Article entities.</td></tr>
+      <tr><td class="r">English strings in the template</td><td>"BLOG", "SOFTWARE DEVELOPMENT" and "21 minutes" (on related cards) are in English on Swedish posts.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ux">
+  <h2>UX and UI issues <span class="tag">7 issues</span></h2>
+  <p class="sub">Problems we saw on desktop, ordered by how much they hurt readers, with the worst first.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th style="width:90px">Severity</th><th style="width:230px">Issue</th><th>What we saw</th><th style="width:140px">Where</th></tr></thead>
+    <tbody>
+      <tr><td class="p"><span class="pill fail">High</span></td><td class="r">Blank block at the top of the blog</td><td>The space where the title and intro should be is empty, so the page opens with a large white gap and readers don't know where they are.</td><td>/sv/blog</td></tr>
+      <tr><td class="p"><span class="pill fail">High</span></td><td class="r">No way back to the Swedish blog</td><td>The breadcrumb sends readers to the English blog, and no footer link leads to <code>/sv/blog</code>.</td><td>All posts</td></tr>
+      <tr><td class="p"><span class="pill part">Medium</span></td><td class="r">Mixed Swedish and English</td><td>Reading times, category labels, the "All" filter, the search placeholder and the breadcrumb are in English on Swedish pages.</td><td>Index and posts</td></tr>
+      <tr><td class="p"><span class="pill part">Medium</span></td><td class="r">No date or author near the title</td><td>Readers can't tell who wrote the post or how current it is until they reach the author box at the very end.</td><td>All posts</td></tr>
+      <tr><td class="p"><span class="pill part">Medium</span></td><td class="r">Empty sidebar sections</td><td>"Taggar" and "Om författaren" show under the table of contents with nothing beneath them, and an empty "Taggar" label repeats above the author box.</td><td>All posts</td></tr>
+      <tr><td class="p"><span class="pill low">Low</span></td><td class="r">Page numbers aren't links</td><td>Readers can't open page 2 in a new tab or share a link to it, because the page numbers are buttons.</td><td>/sv/blog</td></tr>
+      <tr><td class="p"><span class="pill low">Low</span></td><td class="r">Thin related section</td><td>Only 2 related posts, with no heading to say what they are.</td><td>All posts</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<style>
+.fixes{display:grid;gap:10px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fix .t{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fix p{margin:0}
+.chip{font-size:11px;font-weight:500;line-height:1;border-radius:999px;padding:5px 8px;background:#eef2f1;border:1px solid #dfe6e4;color:#4f6466}
+.notes{margin:0;padding-left:18px}.notes li+li{margin-top:6px}
+.chip.new{background:#e8f6ee;border-color:#cfeadb;color:#16794f}
+footer{max-width:1152px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+</style>
+
+<section id="fixes">
+  <h2>Priority fixes <span class="tag">In order</span></h2>
+  <p class="sub">Ordered by SEO impact, with the most important fix first. Our proposed blog listing and blog post templates include every fix below. The build notes at the end are CMS and server settings the templates need to work as designed.</p>
+
+  <h3>Blog index</h3>
+  <div class="fixes">
+    <div class="fix"><div class="t"><span class="pill fail">High</span><span class="chip">Rules 3, 15</span><span class="chip new">Proposed design</span></div><p><b>Point /sv/blog at itself.</b> Use a self-referencing canonical and <code>og:url</code>, a reciprocal hreflang set (<code>sv</code>, <code>en</code>, <code>x-default</code>), <code>og:type=website</code> and an <code>og:description</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill fail">High</span><span class="chip">Rule 14</span><span class="chip new">Proposed design</span></div><p><b>Make pagination crawlable.</b> Replace the page buttons with <code>&lt;a href="/sv/blog/page/2"&gt;</code> links and Previous/Next links with <code>rel="next"</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill fail">High</span><span class="chip">Index findings</span><span class="chip new">Proposed design</span></div><p><b>Link /sv/blog from the footer.</b> Add a "Blogg" link to the /sv footer, next to Om, Karriär and Kontakt.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rules 7, 8, 9</span><span class="chip new">Proposed design</span></div><p><b>Add a real header and fix headings.</b> Give the page an H1 and 50+ words of intro copy in the HTML. Keep the navigation free of headings, use H2 for the "Featured" and "Latest articles" sections, and H3 for card titles.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rules 5, 6</span><span class="chip new">Proposed design</span></div><p><b>Add structured data and breadcrumbs.</b> Add a <code>CollectionPage</code> for <code>/sv/blog</code> with an <code>ItemList</code> of the posts on the page, and a visible Hem / Blogg trail that matches <code>BreadcrumbList</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rules 12, 13</span><span class="chip">UX</span><span class="chip new">Proposed design</span></div><p><b>Complete the cards.</b> Give every card, featured post included, a linked title, an excerpt, the author and a date. Lazy-load the grid images, keep the featured image eager, add crawlable category links, and translate every UI string.</p></div>
+    <div class="fix"><div class="t"><span class="pill low">Low</span><span class="chip">Rules 1, 2, 10</span><span class="chip new">Proposed design</span></div><p><b>Swedish meta and a working search.</b> Write a Swedish meta title (50–60 characters) and description, and put search in a <code>&lt;form&gt;</code> with an action and a results URL.</p></div>
+  </div>
+
+  <h3>Article pages</h3>
+  <div class="fixes">
+    <div class="fix"><div class="t"><span class="pill fail">High</span><span class="chip">Rule 6</span><span class="chip new">Proposed design</span></div><p><b>Fix the breadcrumbs.</b> Show a Hem / Blogg / Post trail where "Blogg" links to <code>/sv/blog</code>, and make it match <code>BreadcrumbList</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill fail">High</span><span class="chip">Rules 5, 13</span><span class="chip new">Proposed design</span></div><p><b>Add a linked byline and one clean schema block.</b> Show "Av [author]" under the title, linked to the author's profile page. Use a single <code>BlogPosting</code> whose <code>author.url</code> is that page, with LinkedIn moved to <code>sameAs</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rules 7, 8</span><span class="chip new">Proposed design</span></div><p><b>Add a dek and dates.</b> Put a one-sentence summary under the H1, and show the published and updated dates next to the byline, matching the schema.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rule 14</span><span class="chip new">Proposed design</span></div><p><b>Expand related posts.</b> Show 3 related articles under a heading, with the same card design as the blog page (excerpt, author, date) and a "Visa alla artiklar" link to <code>/sv/blog</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill part">Medium</span><span class="chip">Rules 9, 16</span><span class="chip new">Proposed design</span></div><p><b>Complete the featured image and social tags.</b> Give the featured image a <code>width</code>, <code>height</code> and <code>fetchpriority="high"</code>, and add <code>og:description</code>.</p></div>
+    <div class="fix"><div class="t"><span class="pill low">Low</span><span class="chip">UX</span><span class="chip new">Proposed design</span></div><p><b>Clean up the template.</b> Remove the empty "Taggar" and "Om författaren" sections, translate the remaining English strings, and point every contact link to <code>/sv/kontakt</code>.</p></div>
+  </div>
+
+  <h3>Build notes</h3>
+  <div class="fix"><ul class="notes"><li>Add <code>/sv/blog</code> to the sitemap, and add a <code>Sitemap:</code> line to <code>robots.txt</code>.</li><li>Make <code>/sv/blog/page/N</code> serve the next set of posts, with a self-canonical and a page-number suffix in the title, for as many pages as there are posts.</li><li>Publish an author profile page for every author at <code>/sv/author/{slug}</code>, so bylines and <code>author.url</code> resolve.</li><li>Have the CMS output alt text for card and featured images.</li><li>Output hreflang <code>sv</code>/<code>en</code> pairs on posts only when a translation exists. Swedish-only posts get a self-referencing <code>sv</code> tag.</li></ul></div>
+</section>
+</main>
+
+<footer>Prepared by FlyRank · Audited December 10, 2026 · Source: raw HTML of zendev.se/sv/blog, its paginated URLs and the 68 Swedish posts in post-sitemap.xml</footer>
+
+<script>
+{
+  const links=[...document.querySelectorAll('#nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const onScroll=()=>{let i=0;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
